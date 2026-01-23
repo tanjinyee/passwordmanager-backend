@@ -36,8 +36,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         // 2. Check if the header starts with "Bearer "
         if (authHeader != null && authHeader.startsWith("Bearer ")) {
-            token = authHeader.substring(7); // Remove "Bearer " prefix
-            username = jwtUtil.extractUsername(token); // Get the email from token
+            try {
+                token = authHeader.substring(7); // Remove "Bearer " prefix
+                username = jwtUtil.extractUsername(token); // Get the email from token
+            } catch (Exception e) {
+                // Invalid token format - continue without authentication
+                // This allows the request to proceed, but user won't be authenticated
+                System.out.println("Invalid JWT token format: " + e.getMessage());
+            }
         }
 
         // 3. If we found a username and the user is not already logged in

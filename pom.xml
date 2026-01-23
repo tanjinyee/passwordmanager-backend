@@ -84,6 +84,13 @@
     <scope>runtime</scope>
 </dependency>
 
+<!-- TOTP Library for generating and verifying TOTP codes -->
+<dependency>
+    <groupId>dev.samstevens.totp</groupId>
+    <artifactId>totp</artifactId>
+    <version>1.7.1</version>
+</dependency>
+
 	</dependencies>
 
 
